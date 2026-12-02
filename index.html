@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Australian Consumer KYC &amp; Identity UX Ledger | Claire Bennett</title>
+  <meta name="description" content="Independent UX analysis of Australian consumer KYC onboarding, data minimisation under the Privacy Act, document capture flows, and clear verification status design.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://clairebennett-io64.github.io/">
+  <meta name="author" content="Claire Bennett">
+  <style>
+    :root {
+      --wash: #f8faf8;
+      --sheet: #ffffff;
+      --sage: #234236;
+      --plum: #6d2e46;
+      --stone: #47524e;
+      --char: #1a211e;
+      --edge: #d4ddd8;
+      --mint-tint: #edf3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--char);
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      line-height: 1.7;
+      font-size: 16.5px;
+    }
+    header.ledger-head {
+      background: var(--sage);
+      color: #f4f7f5;
+      padding: 1.4rem 1.25rem;
+      border-bottom: 4px solid var(--plum);
+    }
+    .head-split {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .pub-badge {
+      font-family: "Trebuchet MS", "Gill Sans", Verdana, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2ebe5;
+    }
+    .head-stamp {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.84rem;
+      color: #c5d6cc;
+    }
+    main.ledger-canvas {
+      max-width: 880px;
+      margin: 2rem auto 2.5rem;
+      padding: 0 1.25rem;
+    }
+    article.kyc-paper {
+      background: var(--sheet);
+      border: 1px solid var(--edge);
+      padding: 2.1rem 2.2rem;
+    }
+    h1, h2, h3 {
+      font-family: "Trebuchet MS", "Gill Sans", Verdana, sans-serif;
+      color: var(--sage);
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.88rem;
+      line-height: 1.24;
+    }
+    h2 {
+      margin: 2rem 0 0.7rem;
+      font-size: 1.28rem;
+      border-left: 4px solid var(--plum);
+      padding-left: 0.65rem;
+    }
+    .exec-digest {
+      background: var(--mint-tint);
+      border: 1px solid var(--edge);
+      padding: 1rem 1.15rem;
+      margin: 1.2rem 0 1.6rem;
+      font-size: 0.96rem;
+    }
+    .kyc-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.6rem;
+    }
+    .step-cell {
+      border: 1px solid var(--edge);
+      background: #fcfdfc;
+      padding: 0.9rem;
+    }
+    .step-num {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--plum);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .step-cell h3 {
+      margin: 0.25rem 0 0.4rem;
+      font-size: 0.98rem;
+    }
+    .step-cell p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--stone);
+    }
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin: 1.1rem 0 1.5rem;
+    }
+    .contrast-col {
+      border-top: 3px solid var(--sage);
+      background: #fafcfa;
+      padding: 1rem 1.1rem;
+      border-left: 1px solid var(--edge);
+      border-right: 1px solid var(--edge);
+      border-bottom: 1px solid var(--edge);
+    }
+    .contrast-col.avoid-col {
+      border-top-color: var(--plum);
+    }
+    .contrast-col h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+    }
+    .contrast-col ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.93rem;
+    }
+    .contrast-col li {
+      margin-bottom: 0.45rem;
+    }
+    .writer-card {
+      margin-top: 2.1rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--mint-tint);
+      border-left: 4px solid var(--sage);
+      font-size: 0.92rem;
+      color: var(--stone);
+    }
+    .writer-card h2 {
+      margin: 0 0 0.45rem;
+      border-left: none;
+      padding-left: 0;
+      font-size: 1.05rem;
+    }
+    footer.ledger-end {
+      max-width: 880px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.25rem;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.83rem;
+      color: var(--stone);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    a { color: var(--plum); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Designing Low-Friction KYC and Identity Verification Flows for Australian Consumers",
+    "description": "Independent analysis of Australian digital identity verification UX, Privacy Act data minimisation expectations, document capture clarity, and transparent review states.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "author": {
+      "@type": "Person",
+      "name": "Claire Bennett",
+      "jobTitle": "Consumer Fintech and Digital Payouts UX Analyst",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="ledger-head">
+    <div class="head-split">
+      <div class="pub-badge">Consumer KYC &amp; Identity UX Ledger</div>
+      <div class="head-stamp">Melbourne, VIC | 2026-12-03 | Australian Fintech UX</div>
+    </div>
+  </header>
+
+  <main class="ledger-canvas">
+    <article class="kyc-paper">
+      <h1>Designing Low-Friction KYC and Identity Verification Flows for Australian Consumers</h1>
+
+      <div class="exec-digest">
+        <strong>Core finding:</strong> Most consumer drop-off during Know Your Customer (KYC) verification in Australia stems from unclear document rules, sudden upload requests at payout time, and vague privacy notices rather than the regulatory check itself.
+      </div>
+
+      <p>Across banking apps, digital wallets, and regulated interactive platforms, identity verification has shifted from a paper branch exercise to a two-minute smartphone workflow. Yet everyday users still encounter broken camera prompts, unexplained rejections, and requests for redundant copies of driver licences or passports.</p>
+
+      <h2>1. Privacy Expectations and Data Minimisation in Australia</h2>
+      <p>Australian consumers are increasingly alert to how identity documents are stored and shared. Guidance from the <a href="https://www.oaic.gov.au/" rel="noopener noreferrer">Office of the Australian Information Commissioner (OAIC)</a> under the Privacy Act 1988 and the Australian Privacy Principles emphasises collecting only what is reasonably necessary, providing a clear collection notice upfront, and avoiding permanent retention of full ID scans once verification is complete. Australia's Digital ID Act 2024 reinforces that same direction by encouraging verifiable checks without repeated manual uploads.</p>
+
+      <h2>2. Four Stages of a Predictable Verification Journey</h2>
+      <div class="kyc-steps">
+        <div class="step-cell">
+          <div class="step-num">Stage 01</div>
+          <h3>Upfront Disclosure</h3>
+          <p>State which Australian documents are accepted before opening the upload screen.</p>
+        </div>
+        <div class="step-cell">
+          <div class="step-num">Stage 02</div>
+          <h3>Guided Capture</h3>
+          <p>Validate lighting, glare, and corner framing locally before submitting the image.</p>
+        </div>
+        <div class="step-cell">
+          <div class="step-num">Stage 03</div>
+          <h3>Clear Review State</h3>
+          <p>Show whether verification is automated or queued for manual compliance review.</p>
+        </div>
+        <div class="step-cell">
+          <div class="step-num">Stage 04</div>
+          <h3>Actionable Retry</h3>
+          <p>Explain the exact rejection reason, such as expired licence date or name mismatch.</p>
+        </div>
+      </div>
+
+      <h2>3. Practical UX Comparison: Helpful Patterns vs Friction Traps</h2>
+      <p>Aligning forms with <a href="https://www.w3.org/WAI/" rel="noopener noreferrer">W3C Web Accessibility Initiative</a> principles also prevents avoidable errors for older users and people completing checks on compact mobile screens.</p>
+
+      <div class="contrast-grid">
+        <div class="contrast-col">
+          <h3>Recommended Consumer Patterns</h3>
+          <ul>
+            <li>Allow verification shortly after account creation so payout requests are not delayed later.</li>
+            <li>Accept standard Australian address formats without forcing foreign postal fields.</li>
+            <li>Display plain-English retention timelines alongside the collection notice.</li>
+          </ul>
+        </div>
+        <div class="contrast-col avoid-col">
+          <h3>Common Friction Traps</h3>
+          <ul>
+            <li>Returning generic "document invalid" errors without indicating which corner failed.</li>
+            <li>Forcing desktop users to scan an unreadable QR hand-off with no fallback upload option.</li>
+            <li>Resetting completed fields whenever a mobile user switches apps to check a utility bill.</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="writer-card">
+        <h2>About the Author</h2>
+        <p><strong>Claire Bennett</strong> is an independent consumer fintech, digital payouts, and interactive web UX analyst based in Melbourne, Australia. She writes practical field notes on identity onboarding, instant bank rails, and transparent user interfaces with no commercial sponsorship.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="ledger-end">
+    <span>Claire Bennett | Melbourne, VIC, Australia</span>
+    <span>Independent Research Note: Consumer KYC &amp; Digital Identity UX</span>
+  </footer>
+</body>
+</html>
